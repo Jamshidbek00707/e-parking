@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kirish — Parko</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center mb-6">Kirish</h2>
+    <form id="loginForm" class="space-y-4">
+      <input type="email" id="email" placeholder="Email" required class="w-full p-3 border rounded-lg" />
+      <input type="password" id="password" placeholder="Parol" required class="w-full p-3 border rounded-lg" />
+      <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700">
+        Kirish
+      </button>
+    </form>
+    <p class="text-sm text-center mt-4">
+      Akkount yo‘qmi? <a href="register.html" class="text-blue-600">Ro‘yxatdan o‘tish</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const savedEmail = localStorage.getItem("user_email");
+      const savedPassword = localStorage.getItem("user_password");
+
+      if (email === savedEmail && password === savedPassword) {
+        alert("Xush kelibsiz!");
+        localStorage.setItem("logged_in", "true");
+        window.location.href = "index.html"; // loyihangning bosh sahifasi
+      } else {
+        alert("Email yoki parol noto‘g‘ri!");
+      }
+    });
+  </script>
+</body>
+</html>

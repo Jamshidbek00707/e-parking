@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ro‘yxatdan o‘tish — Parko</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center mb-6">Ro‘yxatdan o‘tish</h2>
+    <form id="registerForm" class="space-y-4">
+      <input type="text" id="fullname" placeholder="Ism Familiya" required class="w-full p-3 border rounded-lg" />
+      <input type="email" id="email" placeholder="Email" required class="w-full p-3 border rounded-lg" />
+      <input type="password" id="password" placeholder="Parol" required class="w-full p-3 border rounded-lg" />
+      <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+        Ro‘yxatdan o‘tish
+      </button>
+    </form>
+    <p class="text-sm text-center mt-4">
+      Allaqachon akkount bormi? <a href="login.html" class="text-blue-600">Kirish</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const fullname = document.getElementById("fullname").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      // Foydalanuvchi ma'lumotlarini localStorage ga saqlaymiz
+      localStorage.setItem("user_fullname", fullname);
+      localStorage.setItem("user_email", email);
+      localStorage.setItem("user_password", password);
+
+      // Agar history yo‘q bo‘lsa bo‘sh massiv yaratib qo‘yamiz
+      if (!localStorage.getItem("history")) {
+        localStorage.setItem("history", JSON.stringify([]));
+      }
+
+      alert("Ro‘yxatdan o‘tish muvaffaqiyatli! Endi tarixingizni ko‘rishingiz mumkin.");
+      window.location.href = "history.html"; // Login emas, bevosita history sahifaga o‘tadi
+    });
+  </script>
+</body>
+</html>
